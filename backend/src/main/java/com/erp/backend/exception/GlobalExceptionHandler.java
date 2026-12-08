@@ -40,6 +40,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleMissingParam(MissingServletRequestParameterException ex) {
         return build(HttpStatus.BAD_REQUEST, "Missing parameter '" + ex.getParameterName() + "'");
     }
+    
+    // import org.springframework.web.HttpRequestMethodNotSupportedException;
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleMethod(HttpRequestMethodNotSupportedException ex) {
+       return build(HttpStatus.METHOD_NOT_ALLOWED, ex.getMessage());
+    }
 
     // e.g. a negative id (@Positive check failed)
     @ExceptionHandler({HandlerMethodValidationException.class, ConstraintViolationException.class})
