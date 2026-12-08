@@ -48,6 +48,11 @@ mysql -u root -p < database/insert_data.sql
 ```
 Before running `insert_data.sql`, replace `your.admin.email@gmail.com` and
 `your.student.email@gmail.com` with the two Google accounts you will log in with.
+## Before you run (important)
+Open database/insert_data.sql and replace the two emails marked "CHANGE ME":
+- your.admin.email@gmail.com   -> a Google account that will log in as ADMIN
+- your.student.email@gmail.com -> a different Google account that will log in as STUDENT
+Any Google account not in the employees/students tables is rejected with 403.
 
 ### 2. Backend (port 8080)
 ```bash
